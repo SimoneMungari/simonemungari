@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simone — Sito Personale</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181b24;
+      --text: #e7e9ee;
+      --muted: #9aa0ad;
+      --accent: #6d8bff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+    }
+    .avatar {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #b06dff);
+      margin: 0 auto 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; font-weight: 700; color: #fff;
+    }
+    header h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
+    header p { color: var(--muted); font-size: 1.1rem; }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+      width: 100%;
+    }
+    section { margin-bottom: 2.5rem; }
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      border-left: 3px solid var(--accent);
+      padding-left: 0.75rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .card h3 { margin-bottom: 0.3rem; }
+    .card span { color: var(--muted); font-size: 0.9rem; }
+    .links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      padding: 0.5rem 1.2rem;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .links a:hover { background: var(--accent); color: #fff; }
+    footer {
+      margin-top: auto;
+      text-align: center;
+      padding: 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="avatar">S</div>
+    <h1>Simone</h1>
+    <p>Benvenuto nel mio sito personale</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Chi sono</h2>
+      <p>Scrivi qui una breve presentazione di te: cosa fai, cosa ti
+      appassiona, e perché hai creato questo sito. Modifica liberamente
+      questo testo.</p>
+    </section>
+
+    <section>
+      <h2>Cosa faccio</h2>
+      <div class="card">
+        <h3>Progetto / Attività</h3>
+        <span>Breve descrizione</span>
+      </div>
+      <div class="card">
+        <h3>Progetto / Attività</h3>
+        <span>Breve descrizione</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contatti</h2>
+      <div class="links">
+        <a href="mailto:simonemungari1@gmail.com">Email</a>
+        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Simone — Realizzato con HTML e pubblicato su GitHub Pages
+  </footer>
+</body>
+</html>
