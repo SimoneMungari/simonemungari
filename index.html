@@ -1,120 +1,386 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simone — Sito Personale</title>
-  <style>
-    :root {
-      --bg: #0f1117;
-      --card: #181b24;
-      --text: #e7e9ee;
-      --muted: #9aa0ad;
-      --accent: #6d8bff;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      text-align: center;
-      padding: 5rem 1.5rem 3rem;
-    }
-    .avatar {
-      width: 110px; height: 110px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), #b06dff);
-      margin: 0 auto 1.5rem;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.5rem; font-weight: 700; color: #fff;
-    }
-    header h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
-    header p { color: var(--muted); font-size: 1.1rem; }
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
-      width: 100%;
-    }
-    section { margin-bottom: 2.5rem; }
-    h2 {
-      font-size: 1.3rem;
-      margin-bottom: 1rem;
-      border-left: 3px solid var(--accent);
-      padding-left: 0.75rem;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .card h3 { margin-bottom: 0.3rem; }
-    .card span { color: var(--muted); font-size: 0.9rem; }
-    .links { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
-    .links a {
-      color: var(--accent);
-      text-decoration: none;
-      border: 1px solid var(--accent);
-      padding: 0.5rem 1.2rem;
-      border-radius: 8px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .links a:hover { background: var(--accent); color: #fff; }
-    footer {
-      margin-top: auto;
-      text-align: center;
-      padding: 2rem;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simone Mungari, PhD — Machine Learning Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f7f5f1;--surface:#ffffff;--ink:#1b1a18;--muted:#6b665f;--line:#e6e0d6;
+  --accent:#b4532a;--accent2:#c98a3a;--accent-soft:#f0e3d8;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+img{display:block;}
+.wrap{max-width:1100px;margin:0 auto;padding:0 32px;}
+section{position:relative;}
+
+/* scroll progress + cursor blob */
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:200;}
+#blob{position:fixed;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:199;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .3s;mix-blend-mode:multiply;opacity:0;}
+@media(pointer:fine){#blob{opacity:1;}}
+.hovering #blob{width:60px;height:60px;background:var(--accent-soft);border-color:transparent;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:none;}
+.reveal.d1{transition-delay:.08s;}.reveal.d2{transition-delay:.16s;}.reveal.d3{transition-delay:.24s;}.reveal.d4{transition-delay:.32s;}
+
+/* NAV */
+header{position:sticky;top:0;z-index:120;backdrop-filter:blur(10px);background:rgba(247,245,241,.75);border-bottom:1px solid transparent;transition:border-color .3s;}
+header.stuck{border-color:var(--line);}
+nav{display:flex;justify-content:space-between;align-items:center;height:70px;}
+nav .logo{font-family:'Fraunces';font-weight:600;font-size:21px;}
+nav .logo b{color:var(--accent);}
+nav .links a{margin-left:28px;font-size:14px;color:var(--muted);position:relative;transition:color .3s;}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1.5px;width:0;background:var(--accent);transition:width .35s;}
+nav .links a:hover,nav .links a.active{color:var(--ink);}
+nav .links a:hover::after,nav .links a.active::after{width:100%;}
+@media(max-width:760px){nav .links{display:none;}}
+
+/* HERO */
+.hero{padding:70px 0 60px;display:grid;grid-template-columns:1.45fr .9fr;gap:54px;align-items:center;}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center;}}
+.avail{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:7px 14px;border-radius:30px;margin-bottom:24px;}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.6s infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(180,83,42,.4);}50%{opacity:.6;box-shadow:0 0 0 6px rgba(180,83,42,0);}}
+h1.title{font-family:'Fraunces';font-weight:300;font-size:clamp(40px,6.5vw,72px);line-height:1.02;letter-spacing:-1.5px;margin-bottom:20px;}
+h1.title em{font-style:italic;color:var(--accent);}
+.gline{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;}
+@keyframes shine{to{background-position:200% 0;}}
+.lead{font-size:18px;color:var(--muted);max-width:50ch;margin:0 0 30px;font-weight:300;}
+@media(max-width:860px){.lead{margin-left:auto;margin-right:auto;}}
+.cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:inherit;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:14px 26px;border-radius:40px;transition:transform .3s,box-shadow .3s,background .3s;}
+.btn.solid{background:var(--ink);color:#fff;}
+.btn.solid:hover{background:var(--accent);transform:translateY(-3px);box-shadow:0 14px 30px rgba(180,83,42,.3);}
+.btn.ghost{border:1px solid var(--line);}
+.btn.ghost:hover{border-color:var(--ink);transform:translateY(-3px);}
+
+.portrait{justify-self:center;position:relative;animation:float 6s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.portrait img{width:300px;height:360px;object-fit:cover;border-radius:160px 160px 18px 18px;filter:grayscale(12%);box-shadow:0 34px 64px rgba(40,30,20,.20);position:relative;z-index:2;}
+.portrait .ring{position:absolute;inset:-16px;border:1px solid var(--line);border-radius:172px 172px 26px 26px;z-index:1;}
+.portrait .tagchip{position:absolute;z-index:3;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 15px;font-size:13px;font-weight:600;box-shadow:0 12px 28px rgba(40,30,20,.12);}
+.tagchip .s{display:block;font-size:11px;font-weight:400;color:var(--muted);}
+.tc1{top:24px;left:-40px;animation:float 5s ease-in-out infinite;}
+.tc2{bottom:34px;right:-44px;animation:float 5s ease-in-out infinite;animation-delay:-2.5s;}
+@media(max-width:860px){.tc1{left:0;}.tc2{right:0;}}
+
+/* stats marquee */
+.statbar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.statbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;padding:30px 32px;}
+.stat .n{font-family:'Fraunces';font-size:40px;line-height:1;}
+.stat .n .suf{color:var(--accent);}
+.stat .l{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:6px;}
+
+/* section heading */
+.shead{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;}
+.shead .idx{font-family:'Fraunces';color:var(--accent);font-size:15px;}
+.shead h2{font-family:'Fraunces';font-weight:300;font-size:clamp(28px,4vw,40px);letter-spacing:-.5px;}
+.block{padding:80px 0;}
+
+/* about */
+.about{display:grid;grid-template-columns:1.3fr .9fr;gap:50px;align-items:start;}
+@media(max-width:760px){.about{grid-template-columns:1fr;}}
+.about p{font-size:17px;color:#3a3631;font-weight:300;margin-bottom:16px;}
+.about p strong{color:var(--ink);font-weight:600;}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.chips span{font-size:13px;background:var(--surface);border:1px solid var(--line);padding:7px 13px;border-radius:30px;transition:.3s;}
+.chips span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;}
+.facts h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:14px;}
+.facts li{list-style:none;display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;}
+.facts li:last-child{border:0;}
+.facts li b{color:var(--accent);}
+
+/* experience timeline */
+.tl{position:relative;margin-left:8px;}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);}
+.tl .item{position:relative;padding:0 0 30px 38px;}
+.tl .item::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent);transition:transform .3s;}
+.tl .item:hover::before{transform:scale(1.25);}
+.tl .when{font-size:13px;color:var(--accent);font-weight:500;}
+.tl .role{font-size:18px;font-weight:600;margin:3px 0 2px;}
+.tl .org{font-size:14px;color:var(--muted);margin-bottom:8px;}
+.tl .desc{font-size:14px;color:#3a3631;font-weight:300;max-width:62ch;}
+
+/* projects */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+@media(max-width:760px){.pgrid{grid-template-columns:1fr;}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .4s,box-shadow .4s,border-color .4s;display:flex;flex-direction:column;}
+.proj:hover{transform:translateY(-7px);box-shadow:0 24px 50px rgba(40,30,20,.12);border-color:var(--accent-soft);}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.proj .badge{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:5px 11px;border-radius:20px;}
+.proj .yr{font-size:13px;color:var(--muted);}
+.proj h3{font-family:'Fraunces';font-weight:500;font-size:22px;margin-bottom:8px;}
+.proj p{font-size:14px;color:#3a3631;font-weight:300;margin-bottom:16px;flex:1;}
+.proj .stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.proj .stack span{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px;}
+.proj .plinks a{font-size:13px;font-weight:500;color:var(--accent);margin-right:16px;transition:.25s;}
+.proj .plinks a:hover{letter-spacing:.3px;}
+
+/* awards + education */
+.awgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+@media(max-width:760px){.awgrid{grid-template-columns:1fr;}}
+.awbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;}
+.awbox h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:18px;}
+.aw{display:flex;gap:14px;padding:13px 0;border-bottom:1px dashed var(--line);}
+.aw:last-child{border:0;}
+.aw .ic{width:38px;height:38px;flex-shrink:0;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.aw .t{font-size:15px;font-weight:600;}
+.aw .m{font-size:13px;color:var(--muted);}
+
+/* publications compact */
+.pubs{margin-top:6px;}
+.pub{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);transition:padding-left .3s;}
+.pub:hover{padding-left:8px;}
+.pub .py{font-family:'Fraunces';color:var(--accent);font-size:15px;flex-shrink:0;width:48px;}
+.pub .pt{font-size:15px;font-weight:500;}
+.pub .pv{font-size:13px;color:var(--muted);}
+.morep{display:inline-block;margin-top:22px;font-size:14px;font-weight:500;color:var(--accent);}
+
+/* contact */
+.contact{text-align:center;padding:90px 0 70px;}
+.contact h2{font-family:'Fraunces';font-weight:300;font-size:clamp(32px,5vw,56px);letter-spacing:-1px;margin-bottom:16px;}
+.contact .mailto{font-family:'Fraunces';font-style:italic;color:var(--accent);border-bottom:1px solid var(--accent-soft);transition:border-color .3s;}
+.contact .mailto:hover{border-color:var(--accent);}
+.socials{display:flex;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap;}
+.socials a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:12px 22px;border:1px solid var(--line);border-radius:40px;transition:.3s;}
+.socials a:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-3px);}
+footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);}
+</style>
 </head>
 <body>
-  <header>
-    <div class="avatar">S</div>
-    <h1>Simone</h1>
-    <p>Benvenuto nel mio sito personale</p>
-  </header>
+<div id="prog"></div>
+<div id="blob"></div>
 
-  <main>
-    <section>
-      <h2>Chi sono</h2>
-      <p>Scrivi qui una breve presentazione di te: cosa fai, cosa ti
-      appassiona, e perché hai creato questo sito. Modifica liberamente
-      questo testo.</p>
-    </section>
-
-    <section>
-      <h2>Cosa faccio</h2>
-      <div class="card">
-        <h3>Progetto / Attività</h3>
-        <span>Breve descrizione</span>
-      </div>
-      <div class="card">
-        <h3>Progetto / Attività</h3>
-        <span>Breve descrizione</span>
-      </div>
-    </section>
-
-    <section>
-      <h2>Contatti</h2>
+<header id="hdr">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">Simone Mungari<b>, PhD</b></a>
       <div class="links">
-        <a href="mailto:simonemungari1@gmail.com">Email</a>
-        <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#awards">Awards</a>
+        <a href="#contact">Contact</a>
       </div>
-    </section>
-  </main>
+    </nav>
+  </div>
+</header>
 
-  <footer>
-    © 2026 Simone — Realizzato con HTML e pubblicato su GitHub Pages
-  </footer>
+<a id="top"></a>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="title reveal d1">Machine Learning <span class="gline">Engineer</span>.</h1>
+      <p class="lead reveal d2">I turn complex data into intelligent systems. I design and ship machine learning and deep learning models with experience across industry and international research.</p>
+      <div class="cta reveal d3">
+        <a href="#projects" class="btn solid">View projects →</a>
+        <a href="Simone_Mungari_CV_(ux).pdf" target="_blank" class="btn ghost">Download CV</a>
+      </div>
+    </div>
+    <div class="portrait reveal d2">
+      <span class="ring"></span>
+      <span class="tagchip tc1">PhD in AI<span class="s">University of Calabria</span></span>
+      <img src="Simone.jpg" alt="Simone Mungari">
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+
+  <!-- ABOUT -->
+  <section id="about" class="block">
+    <div class="shead reveal"><span class="idx">01</span><h2>About</h2></div>
+    <div class="about">
+      <div class="reveal d1">
+        <p>I'm <strong>Simone Mungari, PhD</strong> — a Machine Learning Engineer focused on <strong>applied artificial intelligence</strong>, building deep learning solutions that work in the real world.</p>
+        <p>Over more than three years I've developed anomaly detection systems, synthetic data generators and models for complex networks, collaborating with the <strong>ICAR-CNR</strong> research institute and with international institutions such as the <strong>University of Southern California</strong> and the <strong>University of Waikato</strong>. I graduated (BSc and MSc) with honors and received four <strong>Best Students / Best Graduates</strong> awards from the University of Calabria.</p>
+        <div class="chips">
+          <span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>PyTorch Geometric</span><span>C++</span><span>Java</span><span>Go</span><span>Scikit-learn</span><span>Pandas</span><span>Django</span>
+        </div>
+      </div>
+      <div class="facts reveal d2">
+        <h4>At a glance</h4>
+        <ul>
+          <li><b>Role</b> Machine Learning Engineer</li>
+          <li><b>Title</b> PhD in Artificial Intelligence</li>
+          <li><b>Based in</b> Rende (CS), Italy</li>
+          <li><b>Focus</b> ML · Deep Learning · Graph AI</li>
+          <li><b>Languages</b> Italian · English</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="block">
+    <div class="shead reveal"><span class="idx">02</span><h2>Experience</h2></div>
+    <div class="tl">
+      <div class="item reveal">
+        <div class="when">2026 — Present</div>
+        <div class="role">Machine Learning Engineer</div>
+        <div class="org">Revelis s.r.l. — Rende, Italy</div>
+        <div class="desc">Developing machine learning models and data pipelines for real-world applications, from experimentation to deployment.</div>
+      </div>
+      <div class="item reveal d1">
+        <div class="when">2022 — 2026</div>
+        <div class="role">PhD in Artificial Intelligence &amp; Research Associate</div>
+        <div class="org">University of Calabria &amp; ICAR-CNR — Rende, Italy</div>
+        <div class="desc">Doctoral research on graph machine learning, anomaly detection and network science, with publications in leading venues (ACM SIGKDD, IP&amp;M).</div>
+      </div>
+      <div class="item reveal d1">
+        <div class="when">2025 — 2026</div>
+        <div class="role">Visiting Research Assistant</div>
+        <div class="org">USC Information Sciences Institute — Los Angeles, USA</div>
+        <div class="desc">Studying coordinated influence campaigns on online platforms using network analysis and ML.</div>
+      </div>
+      <div class="item reveal d1">
+        <div class="when">2024 — 2025</div>
+        <div class="role">Visiting Scholar</div>
+        <div class="org">University of Waikato — Hamilton, New Zealand</div>
+        <div class="desc">Real-time anomaly detection on dynamic edge streams (ARES project).</div>
+      </div>
+      <div class="item reveal d1">
+        <div class="when">2020 — 2021</div>
+        <div class="role">Software Engineer</div>
+        <div class="org">Revelis s.r.l. — Rende, Italy</div>
+        <div class="desc">Computer vision solutions for the COVID-19 response and backend systems with Django, scalable APIs and data-processing components.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="block">
+    <div class="shead reveal"><span class="idx">03</span><h2>Featured projects</h2></div>
+    <div class="pgrid">
+      <div class="proj reveal">
+        <div class="top"><span class="badge">Anomaly Detection</span><span class="yr">2026</span></div>
+        <h3>ARES</h3>
+        <p>A framework for real-time anomaly detection on edge streams, combining Graph Neural Networks and Half-Space Trees with constant per-edge processing time.</p>
+        <div class="stack"><span>PyTorch Geometric</span><span>Streaming</span><span>GNN</span></div>
+        <div class="plinks"><a href="https://github.com/AnomalyRecognitionModelForEdgeStreams/ARES" target="_blank" rel="noopener">GitHub ↗</a><a href="https://dl.acm.org/doi/abs/10.1145/3770854.3780242" target="_blank" rel="noopener">Paper (KDD'26) ↗</a></div>
+      </div>
+      <div class="proj reveal d1">
+        <div class="top"><span class="badge">Graph Generation</span><span class="yr">2026</span></div>
+        <h3>FuDGE</h3>
+        <p>A neural generative model that decomposes the evolution of dynamic networks into atomic graph operations — scalable and invariant to graph size.</p>
+        <div class="stack"><span>PyTorch</span><span>GCN + RNN</span><span>Generative</span></div>
+        <div class="plinks"><a href="https://github.com/FuDGE2023/fudge" target="_blank" rel="noopener">GitHub ↗</a><a href="https://link.springer.com/article/10.1007/s10844-026-01040-z" target="_blank" rel="noopener">Paper (JIIS) ↗</a></div>
+      </div>
+      <div class="proj reveal">
+        <div class="top"><span class="badge">Recommender Systems</span><span class="yr">2025</span></div>
+        <h3>Flexible Generation of Preference Data for Recommendation Analysis</h3>
+        <p>Flexible probabilistic generators of user–item interaction data to test and benchmark recommender systems in controlled scenarios.</p>
+        <div class="stack"><span>Python</span><span>Simulation</span><span>Benchmarking</span></div>
+        <div class="plinks"><a href="https://github.com/flexibledatageneration/HYDRA" target="_blank" rel="noopener">GitHub ↗</a><a href="https://dl.acm.org/doi/abs/10.1145/3711896.3737398" target="_blank" rel="noopener">Paper (KDD'25) ↗</a></div>
+      </div>
+      <div class="proj reveal d1">
+        <div class="top"><span class="badge">Simulation</span><span class="yr">2025</span></div>
+        <h3>Algorithmic Drift</h3>
+        <p>A simulation framework and metrics to measure how recommender systems gradually reshape user preferences and behavior over time.</p>
+        <div class="stack"><span>Python</span><span>Graph Trajectories</span><span>Metrics</span></div>
+        <div class="plinks"><a href="https://github.com/SimoneMungari/AlgorithmicDrift" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.sciencedirect.com/science/article/pii/S0306457325000676" target="_blank" rel="noopener">Paper (IP&amp;M) ↗</a></div>
+      </div>
+      <div class="proj reveal">
+        <div class="top"><span class="badge">IoT · Deep Learning</span><span class="yr">2023</span></div>
+        <h3>Smart Building Anomaly Detection</h3>
+        <p>A deep anomaly detection system for IoT sensor networks and smart buildings, able to spot abnormal behavior in complex sensor streams.</p>
+        <div class="stack"><span>TensorFlow</span><span>IoT</span><span>Sensors</span></div>
+        <div class="plinks"><a href="https://www.mdpi.com/1424-8220/23/23/9331" target="_blank" rel="noopener">Paper (Sensors) ↗</a></div>
+      </div>
+    </div>
+    <a class="morep" href="https://github.com/SimoneMungari" target="_blank" rel="noopener">All repositories on GitHub →</a>
+  </section>
+
+  <!-- AWARDS & EDUCATION -->
+  <section id="awards" class="block">
+    <div class="shead reveal"><span class="idx">04</span><h2>Awards &amp; Education</h2></div>
+    <div class="awgrid">
+      <div class="awbox reveal">
+        <h4>Awards &amp; honors</h4>
+        <div class="aw"><div class="ic">★</div><div><div class="t">Best Master Students in Computer Science</div><div class="m">University of Calabria · 2020</div></div></div>
+        <div class="aw"><div class="ic">★</div><div><div class="t">Best Graduates in Computer Science</div><div class="m">University of Calabria · 2019</div></div></div>
+        <div class="aw"><div class="ic">★</div><div><div class="t">Best Students in Computer Science</div><div class="m">University of Calabria · 2018</div></div></div>
+        <div class="aw"><div class="ic">★</div><div><div class="t">Best Students in Computer Science</div><div class="m">University of Calabria · 2017</div></div></div>
+      </div>
+      <div class="awbox reveal d1">
+        <h4>Education</h4>
+        <div class="aw"><div class="ic">PhD</div><div><div class="t">PhD in Artificial Intelligence</div><div class="m">University of Calabria · 2022 — 2026</div></div></div>
+        <div class="aw"><div class="ic">MSc</div><div><div class="t">Artificial Intelligence &amp; Data Science</div><div class="m">University of Calabria · Honors</div></div></div>
+        <div class="aw"><div class="ic">BSc</div><div><div class="t">Computer Science</div><div class="m">University of Calabria · Honors</div></div></div>
+      </div>
+    </div>
+
+    <div class="shead reveal" style="margin-top:60px;"><span class="idx">05</span><h2>Selected publications</h2></div>
+    <div class="pubs reveal d1">
+      <div class="pub"><span class="py">'26</span><div><div class="pt">ARES: Anomaly Recognition Model For Edge Streams</div><div class="pv">ACM SIGKDD 2026 (KDD)</div></div></div>
+      <div class="pub"><span class="py">'26</span><div><div class="pt">FuDGE: Modeling Full Dynamic Graph Evolution</div><div class="pv">Journal of Intelligent Information Systems</div></div></div>
+      <div class="pub"><span class="py">'25</span><div><div class="pt">Flexible Generation of Preference Data for Recommendation Analysis</div><div class="pv">ACM SIGKDD 2025 (KDD)</div></div></div>
+      <div class="pub"><span class="py">'25</span><div><div class="pt">Algorithmic Drift: Effects of Recommender Systems on User Preferences</div><div class="pv">Information Processing &amp; Management</div></div></div>
+      <div class="pub"><span class="py">'23</span><div><div class="pt">A Deep Anomaly Detection System for IoT-Based Smart Buildings</div><div class="pv">Sensors 23</div></div></div>
+    </div>
+    <a class="morep" href="https://scholar.google.com/citations?user=m_Rsz3cAAAAJ" target="_blank" rel="noopener">All publications on Google Scholar →</a>
+  </section>
+
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="lead" style="margin:0 auto;">Reach me at <a class="mailto" href="mailto:simonemungari1@gmail.com">simonemungari1@gmail.com</a></p>
+    </div>
+    <div class="socials reveal d1">
+      <a href="https://www.linkedin.com/in/simone-mungari-322a21176/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/SimoneMungari" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://scholar.google.com/citations?user=m_Rsz3cAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Simone Mungari, PhD — Machine Learning Engineer</footer>
+
+<script>
+/* scroll progress + sticky header */
+const prog=document.getElementById('prog'),hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>{
+  const sc=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(sc/max*100)+'%';
+  hdr.classList.toggle('stuck',sc>10);
+});
+
+/* cursor blob */
+const blob=document.getElementById('blob');
+addEventListener('mousemove',e=>{blob.style.left=e.clientX+'px';blob.style.top=e.clientY+'px';});
+document.querySelectorAll('a,.proj,.btn,.chips span').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hovering'));
+});
+
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* count up */
+const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'';let n=0;const step=Math.max(1,Math.ceil(to/30));const t=setInterval(()=>{n+=step;if(n>=to){n=to;clearInterval(t);}el.innerHTML=n+'<span class="suf">'+suf+'</span>';},32);cio.unobserve(el);}});},{threshold:.5});
+document.querySelectorAll('.n[data-to]').forEach(el=>cio.observe(el));
+
+/* active nav link */
+const navlinks=[...document.querySelectorAll('nav .links a')];
+const secs=navlinks.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  let cur=secs.length-1;
+  for(let i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<140)cur=i;}
+  navlinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+});
+</script>
 </body>
 </html>
