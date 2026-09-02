@@ -144,6 +144,15 @@ h1.title em{font-style:italic;color:var(--accent);}
 .pub .pt{font-size:15px;font-weight:500;}
 .pub .pv{font-size:13px;color:var(--muted);}
 .morep{display:inline-block;margin-top:22px;font-size:14px;font-weight:500;color:var(--accent);}
+.morep + .morep{margin-left:26px;}
+
+/* others */
+.othbox{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;}
+.othbox h4{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.othbox .pub:last-child{border:0;}
+.pub .pt a{transition:color .25s;}
+.pub .pt a:hover{color:var(--accent);}
+.pub .src{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);font-weight:600;}
 
 /* contact */
 .contact{text-align:center;padding:90px 0 70px;}
@@ -167,8 +176,9 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-t
       <div class="links">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
+        <a href="#work">Work</a>
         <a href="#awards">Awards</a>
+        <a href="#others">Others</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
@@ -182,7 +192,7 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-t
       <h1 class="title reveal d1">Machine Learning <span class="gline">Engineer</span>.</h1>
       <p class="lead reveal d2">I turn complex data into intelligent systems. I design and ship machine learning and deep learning models with experience across industry and international research.</p>
       <div class="cta reveal d3">
-        <a href="#projects" class="btn solid">View projects →</a>
+        <a href="#work" class="btn solid">View my work →</a>
         <a href="Simone_Mungari_CV_(ux).pdf" target="_blank" class="btn ghost">Download CV</a>
       </div>
     </div>
@@ -258,38 +268,45 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-t
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" class="block">
-    <div class="shead reveal"><span class="idx">03</span><h2>Featured projects</h2></div>
+  <section id="work" class="block">
+    <div class="shead reveal"><span class="idx">03</span><h2>Selected work</h2></div>
     <div class="pgrid">
       <div class="proj reveal">
+        <div class="top"><span class="badge">LLM Auditing</span><span class="yr">2026</span></div>
+        <h3>Who Would You Vote For?</h3>
+        <p>An auditing framework that measures political alignment in large language models: six models evaluate 21 Italian parties and leaders across nine criteria, under neutral and persona-conditioned prompts.</p>
+        <div class="stack"><span>LLMs</span><span>Auditing</span><span>Political Science</span></div>
+        <div class="plinks"><a href="https://arxiv.org/abs/2608.11649" target="_blank" rel="noopener">Paper (arXiv) &#8599;</a></div>
+      </div>
+      <div class="proj reveal d1">
         <div class="top"><span class="badge">Anomaly Detection</span><span class="yr">2026</span></div>
         <h3>ARES</h3>
         <p>A framework for real-time anomaly detection on edge streams, combining Graph Neural Networks and Half-Space Trees with constant per-edge processing time.</p>
         <div class="stack"><span>PyTorch Geometric</span><span>Streaming</span><span>GNN</span></div>
         <div class="plinks"><a href="https://github.com/AnomalyRecognitionModelForEdgeStreams/ARES" target="_blank" rel="noopener">GitHub ↗</a><a href="https://dl.acm.org/doi/abs/10.1145/3770854.3780242" target="_blank" rel="noopener">Paper (KDD'26) ↗</a></div>
       </div>
-      <div class="proj reveal d1">
+      <div class="proj reveal">
         <div class="top"><span class="badge">Graph Generation</span><span class="yr">2026</span></div>
         <h3>FuDGE</h3>
         <p>A neural generative model that decomposes the evolution of dynamic networks into atomic graph operations — scalable and invariant to graph size.</p>
         <div class="stack"><span>PyTorch</span><span>GCN + RNN</span><span>Generative</span></div>
         <div class="plinks"><a href="https://github.com/FuDGE2023/fudge" target="_blank" rel="noopener">GitHub ↗</a><a href="https://link.springer.com/article/10.1007/s10844-026-01040-z" target="_blank" rel="noopener">Paper (JIIS) ↗</a></div>
       </div>
-      <div class="proj reveal">
+      <div class="proj reveal d1">
         <div class="top"><span class="badge">Recommender Systems</span><span class="yr">2025</span></div>
         <h3>Flexible Generation of Preference Data for Recommendation Analysis</h3>
         <p>Flexible probabilistic generators of user–item interaction data to test and benchmark recommender systems in controlled scenarios.</p>
         <div class="stack"><span>Python</span><span>Simulation</span><span>Benchmarking</span></div>
         <div class="plinks"><a href="https://github.com/flexibledatageneration/HYDRA" target="_blank" rel="noopener">GitHub ↗</a><a href="https://dl.acm.org/doi/abs/10.1145/3711896.3737398" target="_blank" rel="noopener">Paper (KDD'25) ↗</a></div>
       </div>
-      <div class="proj reveal d1">
+      <div class="proj reveal">
         <div class="top"><span class="badge">Simulation</span><span class="yr">2025</span></div>
         <h3>Algorithmic Drift</h3>
         <p>A simulation framework and metrics to measure how recommender systems gradually reshape user preferences and behavior over time.</p>
         <div class="stack"><span>Python</span><span>Graph Trajectories</span><span>Metrics</span></div>
         <div class="plinks"><a href="https://github.com/SimoneMungari/AlgorithmicDrift" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.sciencedirect.com/science/article/pii/S0306457325000676" target="_blank" rel="noopener">Paper (IP&amp;M) ↗</a></div>
       </div>
-      <div class="proj reveal">
+      <div class="proj reveal d1">
         <div class="top"><span class="badge">IoT · Deep Learning</span><span class="yr">2023</span></div>
         <h3>Smart Building Anomaly Detection</h3>
         <p>A deep anomaly detection system for IoT sensor networks and smart buildings, able to spot abnormal behavior in complex sensor streams.</p>
@@ -297,6 +314,7 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-t
         <div class="plinks"><a href="https://www.mdpi.com/1424-8220/23/23/9331" target="_blank" rel="noopener">Paper (Sensors) ↗</a></div>
       </div>
     </div>
+    <a class="morep" href="https://scholar.google.com/citations?user=m_Rsz3cAAAAJ" target="_blank" rel="noopener">All publications on Google Scholar →</a>
     <a class="morep" href="https://github.com/SimoneMungari" target="_blank" rel="noopener">All repositories on GitHub →</a>
   </section>
 
@@ -319,16 +337,42 @@ footer{text-align:center;padding:30px;color:var(--muted);font-size:13px;border-t
       </div>
     </div>
 
-    <div class="shead reveal" style="margin-top:60px;"><span class="idx">05</span><h2>Selected publications</h2></div>
-    <div class="pubs reveal d1">
-      <div class="pub"><span class="py">'26</span><div><div class="pt">ARES: Anomaly Recognition Model For Edge Streams</div><div class="pv">ACM SIGKDD 2026 (KDD)</div></div></div>
-      <div class="pub"><span class="py">'26</span><div><div class="pt">FuDGE: Modeling Full Dynamic Graph Evolution</div><div class="pv">Journal of Intelligent Information Systems</div></div></div>
-      <div class="pub"><span class="py">'25</span><div><div class="pt">Flexible Generation of Preference Data for Recommendation Analysis</div><div class="pv">ACM SIGKDD 2025 (KDD)</div></div></div>
-      <div class="pub"><span class="py">'25</span><div><div class="pt">Algorithmic Drift: Effects of Recommender Systems on User Preferences</div><div class="pv">Information Processing &amp; Management</div></div></div>
-      <div class="pub"><span class="py">'23</span><div><div class="pt">A Deep Anomaly Detection System for IoT-Based Smart Buildings</div><div class="pv">Sensors 23</div></div></div>
-    </div>
-    <a class="morep" href="https://scholar.google.com/citations?user=m_Rsz3cAAAAJ" target="_blank" rel="noopener">All publications on Google Scholar →</a>
   </section>
+
+  <!-- OTHERS -->
+  <section id="others" class="block">
+    <div class="shead reveal"><span class="idx">05</span><h2>Others</h2></div>
+    <div class="othbox reveal">
+      <div class="pubs">
+
+        <div class="pub">
+          <span class="py">&mdash;</span>
+          <div>
+            <div class="pt"><a href="https://link.springer.com/journal/41060" target="_blank" rel="noopener">Associate Editor, International Journal of Data Science and Analytics &#8599;</a></div>
+            <div class="pv"><span class="src">Editorial role</span> &middot; Springer</div>
+          </div>
+        </div>
+
+        <div class="pub">
+          <span class="py">'26</span>
+          <div>
+            <div class="pt"><a href="https://politicamag.it/la-prima-campagna-elettorale-italiana-nellera-dellia-chatgpt-e-la-formazione-del-consenso/" target="_blank" rel="noopener">La prima campagna elettorale italiana nell&rsquo;era dell&rsquo;IA: ChatGPT e la formazione del consenso &#8599;</a></div>
+            <div class="pv"><span class="src">Politicamag</span> &middot; by Emilia Marcotulli &middot; 27 Aug 2026 &middot; on <i>Who Would You Vote For?</i></div>
+          </div>
+        </div>
+
+        <div class="pub">
+          <span class="py">'26</span>
+          <div>
+            <div class="pt"><a href="https://www.repubblica.it/tecnologia/rubriche/tech-away/2026/08/25/news/chatbot_ia_voto_elezioni_italia-425544200/" target="_blank" rel="noopener">Caro chatbot, per chi devo votare? Studio sulla prima campagna elettorale italiana nell&rsquo;era dell&rsquo;IA &#8599;</a></div>
+            <div class="pv"><span class="src">la Repubblica</span> &middot; Tech Away, by Federico Ferrazza &middot; 25 Aug 2026 &middot; on <i>Who Would You Vote For?</i></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
 
 </div>
 
